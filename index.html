@@ -4705,6 +4705,7 @@ function nsNearGroups(all, lat, lng, max){
   return groups.slice(0, max || 8);
 }
 function nstopPrefetch(){
+  if (!NS_CITY) return;   /* TAGO 실시간 도착 정보를 쓰지 않는 지역(횡성)은 정류장 목록도 미리 받지 않는다 */
   if (NSTOP.pre || NSTOP.busy || NSTOP.groups.length) return;
   NSTOP.pre = 1;
   const guard = setTimeout(() => { NSTOP.pre = 0; }, 25000);   /* 응답이 멈춰도 프리페치 잠금이 남지 않게 */
